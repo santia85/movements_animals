@@ -39,6 +39,11 @@
   .hero .bg { position: absolute; inset: 0; }
   .hero .bg::after { content: ""; position: absolute; inset: 0;
     background: linear-gradient(180deg, rgba(15,27,45,.35) 0%, rgba(15,27,45,.92) 100%); }
+  .hero { background: #0C0F14; align-items: center; min-height: 0; }
+  .hero-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 48px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+  .hero .by { margin: 0 0 16px; font-family: "Archivo", sans-serif; font-weight: 800; font-size: .95rem; letter-spacing: .08em; text-transform: uppercase; color: var(--signal); }
+  .hero .hero-lead { margin-top: 20px; }
+  .hero-logo { width: min(420px, 100%); justify-self: center; aspect-ratio: 1; border-radius: 6px; overflow: hidden; }
   .hero .wrap { position: relative; padding-top: 120px; padding-bottom: 64px; }
   .hero h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); font-weight: 900; max-width: 12ch; }
   .hero p { margin-top: 20px; max-width: 50ch; font-size: 1.15rem; color: #DCE4EE; }
@@ -103,6 +108,15 @@
   .todo { background: #fff1a8; color: var(--ink); padding: 0 3px; border-radius: 2px; }
 
 
+  /* Sobre Movement Animals */
+  .about { padding: 72px 0 0; }
+  .about-box { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; background: var(--white); border: 1px solid var(--line); border-left: 6px solid var(--ink); border-radius: 6px; padding: 32px; }
+  .about h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); font-weight: 900; }
+  .about p { margin-top: 10px; color: #2a3a50; max-width: 62ch; }
+  .about .btn { margin-top: 0; background: var(--ink); color: var(--white); text-align: center; }
+  .about .btn:hover { background: #22334d; }
+  @media (max-width: 860px) { .about-box { grid-template-columns: 1fr; padding: 24px; } }
+
   /* Plan Premium */
   .premium { padding: 8px 0 88px; }
   .premium-box { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center;
@@ -130,9 +144,10 @@
   footer { padding: 40px 0; color: var(--steel); font-size: .95rem; }
 
   @media (max-width: 860px) {
-    .grid, .steps, .premium-box { grid-template-columns: 1fr; }
+    .grid, .steps, .premium-box, .hero-grid { grid-template-columns: 1fr; }
     .premium-box { padding: 32px 24px; }
-    .hero { min-height: 70vh; }
+    .hero-grid { gap: 32px; padding-top: 48px; padding-bottom: 48px; }
+    .hero-logo { width: min(280px, 70%); order: -1; justify-self: start; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
 </style>
@@ -140,18 +155,32 @@
 <body>
 
 <header class="hero">
-  <div class="bg">
-    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=70"
-         alt="Pesas libres en un gimnasio" onerror="this.remove()">
-  </div>
-  <div class="wrap">
-    <h1>Entrená con un plan, no a ojo.</h1>
-    <p>Ocho planes de entrenamiento en PDF para casa, parque, gimnasio y movilidad, cada uno en dos niveles. Incluyen links a videos de cada ejercicio. Elegí el tuyo y lo recibís por mail apenas pagás.</p>
-    <a class="btn btn-signal" href="#planes">Ver los planes</a>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="by">Un programa de Movement Animals</p>
+      <h1>Entrená con un plan, no a ojo.</h1>
+      <p class="hero-lead">Ocho planes de entrenamiento en PDF para casa, parque, gimnasio y movilidad, cada uno en dos niveles. Incluyen links a videos de cada ejercicio. Elegí el tuyo y lo recibís por mail apenas pagás.</p>
+      <a class="btn btn-signal" href="#planes">Ver los planes</a>
+    </div>
+    <div class="hero-logo">
+      <img src="img/logo-movement-animals.jpg" alt="Logo de Movement Animals" width="800" height="800">
+    </div>
   </div>
 </header>
 
 <main>
+  <section class="about" id="movement-animals">
+    <div class="wrap">
+      <div class="about-box">
+        <div>
+          <h2>Sobre Movement Animals</h2>
+          <p>Movement Animals es el gimnasio que impulsa estos planes. Todo lo que ves acá está pensado desde la experiencia de entrenar con personas reales, con una propuesta simple: moverte mejor y con un plan claro. <mark class="todo">[completar: dónde está, qué clases o disciplinas ofrece, cuánto hace que funciona]</mark></p>
+        </div>
+        <a class="btn" href="https://www.instagram.com/movement_animals" target="_blank" rel="noopener">Seguinos en @movement_animals</a>
+      </div>
+    </div>
+  </section>
+
   <section class="plans" id="planes">
     <div class="wrap">
       <h2>Elegí dónde entrenás y tu nivel</h2>
@@ -390,8 +419,7 @@
         </div>
         <div class="premium-cta">
           <p>Escribinos por Instagram, contanos tu objetivo y te explicamos cómo funciona y cuánto sale.</p>
-          <!-- REEMPLAZAR USUARIO por el usuario de Instagram (sin @) -->
-          <a class="btn btn-signal" href="https://ig.me/m/REEMPLAZAR-USUARIO" target="_blank" rel="noopener">Consultar por Instagram</a>
+          <a class="btn btn-signal" href="https://ig.me/m/movement_animals" target="_blank" rel="noopener">Consultar por Instagram</a>
           <small>Se abre un chat directo en Instagram.</small>
         </div>
       </div>
@@ -411,7 +439,7 @@
 </main>
 
 <footer>
-  <div class="wrap">Consultá con un profesional de la salud antes de empezar cualquier plan de entrenamiento.</div>
+  <div class="wrap">Planes impulsados por Movement Animals · <a href="https://www.instagram.com/movement_animals" target="_blank" rel="noopener" style="color:inherit">@movement_animals</a><br>Consultá con un profesional de la salud antes de empezar cualquier plan de entrenamiento.</div>
 </footer>
 
 </body>

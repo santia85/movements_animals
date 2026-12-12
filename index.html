@@ -67,7 +67,8 @@
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; align-items: stretch; }
   .card { background: var(--white); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
   .card.nivel-2 { border: 2px solid var(--blue); }
-  .photo { aspect-ratio: 16 / 7; background: linear-gradient(135deg, #1b2f4f, #2B55F5); }
+  .photo { position: relative; aspect-ratio: 16 / 7; overflow: hidden; background: linear-gradient(135deg, #1b2f4f, #2B55F5); }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: none; }
   .card .body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
   .tag { display: inline-block; align-self: flex-start; background: var(--signal); font-family: "Archivo", sans-serif; font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 3px; margin-bottom: 12px; }
   .nivel-2 .tag { background: var(--blue); color: var(--white); }
@@ -101,6 +102,23 @@
   /* Marcas para completar (borrar al terminar) */
   .todo { background: #fff1a8; color: var(--ink); padding: 0 3px; border-radius: 2px; }
 
+
+  /* Plan Premium */
+  .premium { padding: 8px 0 88px; }
+  .premium-box { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center;
+    background: var(--ink) linear-gradient(135deg, #0F1B2D, #23406e); color: var(--white);
+    border-radius: 6px; padding: 48px; border-top: 6px solid var(--signal); }
+  .premium .tag { background: var(--signal); color: var(--ink); }
+  .premium h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; max-width: 16ch; }
+  .premium .lead { margin-top: 12px; color: #DCE4EE; max-width: 52ch; }
+  .premium ul { list-style: none; margin-top: 20px; display: grid; gap: 8px; }
+  .premium li { padding-left: 28px; position: relative; color: #DCE4EE; }
+  .premium li::before { content: "\2713"; position: absolute; left: 0; color: var(--signal); font-weight: 800; }
+  .premium-cta { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.18); border-radius: 6px; padding: 28px; text-align: center; }
+  .premium-cta p { color: #DCE4EE; margin-bottom: 18px; }
+  .premium-cta .btn { margin-top: 0; width: 100%; }
+  .premium-cta small { display: block; margin-top: 12px; color: #A9B7C9; font-size: .9rem; }
+
   /* Cómo funciona */
   .how { background: var(--ink); color: var(--white); padding: 72px 0; }
   .how h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; }
@@ -112,7 +130,8 @@
   footer { padding: 40px 0; color: var(--steel); font-size: .95rem; }
 
   @media (max-width: 860px) {
-    .grid, .steps { grid-template-columns: 1fr; }
+    .grid, .steps, .premium-box { grid-template-columns: 1fr; }
+    .premium-box { padding: 32px 24px; }
     .hero { min-height: 70vh; }
   }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
@@ -149,7 +168,7 @@
         <div class="line-head"><h3>En casa</h3><p>Sin gimnasio y sin complicaciones.</p></div>
         <div class="grid">
         <article class="card nivel-1" id="casa-1">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="Persona entrenando en un espacio chico" loading="lazy" onerror="this.remove()"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="Persona dando sus primeros pasos de entrenamiento en casa" loading="lazy" onerror="this.remove()"></div>
           <div class="body">
             <span class="tag">Nivel 1</span>
             <h4>Plan en Casa</h4>
@@ -172,7 +191,7 @@
           </div>
         </article>
         <article class="card nivel-2" id="casa-2">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="Persona entrenando en un espacio chico" loading="lazy" onerror="this.remove()"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=800&q=70" alt="Persona entrenando con más intensidad en casa" loading="lazy" onerror="this.remove()"></div>
           <div class="body">
             <span class="tag">Nivel 2</span>
             <h4>Plan en Casa</h4>
@@ -201,7 +220,7 @@
         <div class="line-head"><h3>En el parque</h3><p>Tu plaza es tu gimnasio: barras, suspensiones y remos.</p></div>
         <div class="grid">
         <article class="card nivel-1" id="parque-1">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="Entrenamiento funcional" loading="lazy" onerror="this.remove()"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="Entrenamiento funcional al aire libre" loading="lazy" onerror="this.remove()"></div>
           <div class="body">
             <span class="tag">Nivel 1</span>
             <h4>Plan en Parque</h4>
@@ -224,7 +243,7 @@
           </div>
         </article>
         <article class="card nivel-2" id="parque-2">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="Entrenamiento funcional" loading="lazy" onerror="this.remove()"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1598971639058-fab3c3109a00?auto=format&fit=crop&w=800&q=70" alt="Persona haciendo dominadas en una barra" loading="lazy" onerror="this.remove()"></div>
           <div class="body">
             <span class="tag">Nivel 2</span>
             <h4>Plan en Parque</h4>
@@ -276,7 +295,7 @@
           </div>
         </article>
         <article class="card nivel-2" id="gimnasio-2">
-          <div class="photo"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=70" alt="Persona levantando una barra con discos" loading="lazy" onerror="this.remove()"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=800&q=70" alt="Persona entrenando fuerza en el gimnasio" loading="lazy" onerror="this.remove()"></div>
           <div class="body">
             <span class="tag">Nivel 2</span>
             <h4>Plan en Gimnasio</h4>
@@ -305,7 +324,7 @@
         <div class="line-head"><h3>Movilidad</h3><p>Moverte mejor, sin rigidez.</p></div>
         <div class="grid">
         <article class="card nivel-1" id="movilidad-1">
-          <div class="photo"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?auto=format&fit=crop&w=800&q=70" alt="Persona haciendo ejercicios de movilidad" loading="lazy" onerror="this.remove()"></div>
           <div class="body">
             <span class="tag">Nivel 1</span>
             <h4>Plan de Movilidad</h4>
@@ -328,7 +347,7 @@
           </div>
         </article>
         <article class="card nivel-2" id="movilidad-2">
-          <div class="photo"></div>
+          <div class="photo"><img src="https://images.unsplash.com/photo-1599901860904-17e6ed7083a0?auto=format&fit=crop&w=800&q=70" alt="Persona trabajando control y rango de movimiento" loading="lazy" onerror="this.remove()"></div>
           <div class="body">
             <span class="tag">Nivel 2</span>
             <h4>Plan de Movilidad</h4>
@@ -353,6 +372,29 @@
         </div>
       </div>
 
+    </div>
+  </section>
+
+  <section class="premium" id="premium">
+    <div class="wrap">
+      <div class="premium-box">
+        <div>
+          <span class="tag">Premium</span>
+          <h2>Plan Premium, hecho a tu medida.</h2>
+          <p class="lead">Si ningún plan encaja del todo con tu objetivo, tu tiempo o tu equipamiento, armamos uno pensado para vos.</p>
+          <ul>
+            <li>Plan personalizado según tu objetivo y tu nivel</li>
+            <li>Adaptado a los días y al tiempo que realmente tenés</li>
+            <li>Seguimiento y ajustes a medida que avanzás <mark class="todo">[confirmar qué incluye]</mark></li>
+          </ul>
+        </div>
+        <div class="premium-cta">
+          <p>Escribinos por Instagram, contanos tu objetivo y te explicamos cómo funciona y cuánto sale.</p>
+          <!-- REEMPLAZAR USUARIO por el usuario de Instagram (sin @) -->
+          <a class="btn btn-signal" href="https://ig.me/m/REEMPLAZAR-USUARIO" target="_blank" rel="noopener">Consultar por Instagram</a>
+          <small>Se abre un chat directo en Instagram.</small>
+        </div>
+      </div>
     </div>
   </section>
 

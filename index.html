@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planes de entrenamiento en PDF | Casa, Parque, Gimnasio y Movilidad</title>
+<meta name="description" content="Ocho planes de entrenamiento en PDF, en dos niveles, con links a videos de cada ejercicio. Pagás con Mercado Pago y recibís el documento por mail.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800;900&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0F1B2D;
+    --paper: #F3F6F9;
+    --blue: #2B55F5;
+    --signal: #FFD23F;
+    --steel: #5B6B80;
+    --line: #D5DDE6;
+    --white: #FFFFFF;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Source Sans 3", system-ui, sans-serif;
+    font-size: 18px; line-height: 1.55;
+    color: var(--ink); background: var(--paper);
+  }
+  h1, h2, h3, h4 { font-family: "Archivo", "Arial Black", sans-serif; line-height: 1.05; letter-spacing: -0.02em; }
+  img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  a:focus-visible, button:focus-visible, summary:focus-visible { outline: 3px solid var(--signal); outline-offset: 3px; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    position: relative; min-height: 78vh; display: flex; align-items: flex-end;
+    background: var(--ink) linear-gradient(135deg, #0F1B2D, #23406e);
+    color: var(--white); overflow: hidden;
+  }
+  .hero .bg { position: absolute; inset: 0; }
+  .hero .bg::after { content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(15,27,45,.35) 0%, rgba(15,27,45,.92) 100%); }
+  .hero .wrap { position: relative; padding-top: 120px; padding-bottom: 64px; }
+  .hero h1 { font-size: clamp(2.6rem, 8vw, 5.6rem); font-weight: 900; max-width: 12ch; }
+  .hero p { margin-top: 20px; max-width: 50ch; font-size: 1.15rem; color: #DCE4EE; }
+  .btn {
+    display: inline-block; text-decoration: none; font-family: "Archivo", sans-serif;
+    font-weight: 800; padding: 14px 24px; border-radius: 4px; border: 2px solid transparent;
+    transition: transform .15s ease, background-color .15s ease;
+  }
+  .btn:active { transform: translateY(1px); }
+  .btn-signal { background: var(--signal); color: var(--ink); margin-top: 28px; }
+  .btn-signal:hover { background: #ffe07a; }
+
+  /* Planes */
+  .plans { padding: 88px 0 72px; }
+  .plans > .wrap > h2 { font-size: clamp(2rem, 5vw, 3.2rem); font-weight: 900; max-width: 16ch; }
+  .plans > .wrap > p { margin-top: 12px; color: var(--steel); max-width: 56ch; }
+  .jump { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+  .jump a { text-decoration: none; color: var(--ink); font-weight: 600; padding: 6px 14px; border: 1.5px solid var(--line); border-radius: 999px; background: var(--white); }
+  .jump a:hover { border-color: var(--ink); }
+
+  .line { margin-top: 64px; scroll-margin-top: 24px; }
+  .line-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 20px; padding-bottom: 12px; border-bottom: 3px solid var(--ink); }
+  .line-head h3 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); font-weight: 900; }
+  .line-head p { color: var(--steel); }
+
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 24px; align-items: stretch; }
+  .card { background: var(--white); border: 1px solid var(--line); border-radius: 6px; display: flex; flex-direction: column; overflow: hidden; }
+  .card.nivel-2 { border: 2px solid var(--blue); }
+  .photo { aspect-ratio: 16 / 7; background: linear-gradient(135deg, #1b2f4f, #2B55F5); }
+  .card .body { padding: 24px; display: flex; flex-direction: column; flex: 1; }
+  .tag { display: inline-block; align-self: flex-start; background: var(--signal); font-family: "Archivo", sans-serif; font-weight: 800; font-size: .85rem; padding: 3px 10px; border-radius: 3px; margin-bottom: 12px; }
+  .nivel-2 .tag { background: var(--blue); color: var(--white); }
+  .card h4 { font-size: 1.6rem; font-weight: 800; }
+  .card .for { color: var(--steel); margin-top: 6px; }
+  .price { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 2.1rem; margin: 16px 0 4px; letter-spacing: -0.03em; }
+  .price small { font-size: 1rem; font-weight: 500; color: var(--steel); letter-spacing: 0; }
+
+  .spec { margin: 12px 0 0; border-top: 1px solid var(--line); }
+  .spec > div { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .spec dt { font-family: "Archivo", sans-serif; font-weight: 800; font-size: .95rem; margin-bottom: 2px; }
+  .spec dd { color: #2a3a50; }
+
+  .more { margin: 12px 0 24px; }
+  .more summary { cursor: pointer; list-style: none; font-weight: 600; color: var(--blue); display: inline-flex; align-items: center; gap: 8px; padding: 4px 0; }
+  .more summary::-webkit-details-marker { display: none; }
+  .more summary::before { content: "+"; display: inline-grid; place-items: center; width: 22px; height: 22px; border: 2px solid var(--blue); border-radius: 50%; font-weight: 800; line-height: 1; }
+  .more[open] summary::before { content: "\2212"; }
+  .more ul { margin: 10px 0 0 20px; }
+  .more li { padding: 3px 0; }
+  .more .warn { margin-top: 10px; padding: 10px 12px; background: #FFF6D6; border-left: 4px solid var(--signal); font-size: .95rem; }
+  .more .vid { margin-top: 10px; color: var(--steel); font-size: .95rem; }
+
+  .card .btn { margin-top: auto; text-align: center; background: var(--ink); color: var(--white); }
+  .card .btn:hover { background: #22334d; }
+  .card.nivel-2 .btn { background: var(--blue); }
+  .card.nivel-2 .btn:hover { background: #4268f7; }
+  .card .paid { margin-top: 14px; text-align: center; color: var(--blue); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  .card .paid:hover { color: var(--ink); }
+
+  /* Marcas para completar (borrar al terminar) */
+  .todo { background: #fff1a8; color: var(--ink); padding: 0 3px; border-radius: 2px; }
+
+  /* Cómo funciona */
+  .how { background: var(--ink); color: var(--white); padding: 72px 0; }
+  .how h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 32px; list-style: none; counter-reset: s; }
+  .steps li { counter-increment: s; padding-top: 16px; border-top: 3px solid var(--signal); color: #DCE4EE; }
+  .steps li::before { content: counter(s); display: block; font-family: "Archivo", sans-serif; font-weight: 900; font-size: 2rem; color: var(--signal); }
+  .steps strong { display: block; color: var(--white); font-family: "Archivo", sans-serif; font-size: 1.15rem; margin-bottom: 4px; }
+
+  footer { padding: 40px 0; color: var(--steel); font-size: .95rem; }
+
+  @media (max-width: 860px) {
+    .grid, .steps { grid-template-columns: 1fr; }
+    .hero { min-height: 70vh; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="bg">
+    <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=1800&q=70"
+         alt="Pesas libres en un gimnasio" onerror="this.remove()">
+  </div>
+  <div class="wrap">
+    <h1>Entrená con un plan, no a ojo.</h1>
+    <p>Ocho planes de entrenamiento en PDF para casa, parque, gimnasio y movilidad, cada uno en dos niveles. Incluyen links a videos de cada ejercicio. Elegí el tuyo y lo recibís por mail apenas pagás.</p>
+    <a class="btn btn-signal" href="#planes">Ver los planes</a>
+  </div>
+</header>
+
+<main>
+  <section class="plans" id="planes">
+    <div class="wrap">
+      <h2>Elegí dónde entrenás y tu nivel</h2>
+      <p>Cada plan es un documento distinto. Pagás una sola vez con Mercado Pago y no hay suscripción. Si recién empezás, arrancá por el Plan en Casa Nivel 1.</p>
+
+      <nav class="jump" aria-label="Ir a una línea de planes">
+        <a href="#casa">En casa</a>
+        <a href="#parque">En el parque</a>
+        <a href="#gimnasio">En el gimnasio</a>
+        <a href="#movilidad">Movilidad</a>
+      </nav>
+
+      <div class="line" id="casa">
+        <div class="line-head"><h3>En casa</h3><p>Sin gimnasio y sin complicaciones.</p></div>
+        <div class="grid">
+        <article class="card nivel-1" id="casa-1">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="Persona entrenando en un espacio chico" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="tag">Nivel 1</span>
+            <h4>Plan en Casa</h4>
+            <p class="for">Objetivo: adquirir el hábito de entrenamiento.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd>2 días por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>12 ejercicios seleccionados por profesionales, con una rutina simple que podés sostener.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Un espacio en tu casa <mark class="todo">[con / sin equipamiento]</mark>. Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si nunca entrenaste o estuviste mucho tiempo inactivo/a.</li><li>Ideal si querés una rutina simple que puedas sostener.</li><li>Vas a lograr más energía, movilidad y fuerza base, y convertir el entrenamiento en hábito.</li></ul>
+              
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-CASA-1">Quiero el Plan en Casa Nivel 1</a>
+            <a class="paid" href="ya-pague.html?plan=casa-1">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        <article class="card nivel-2" id="casa-2">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=800&q=70" alt="Persona entrenando en un espacio chico" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="tag">Nivel 2</span>
+            <h4>Plan en Casa</h4>
+            <p class="for">Objetivo: mejorar fuerza, resistencia y condición física.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd>3 días por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>12 ejercicios de mayor complejidad que el Nivel 1, para entrenar con más intensidad sin salir de casa.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Un espacio en tu casa <mark class="todo">[con / sin equipamiento]</mark>. Haber hecho el Nivel 1 o entrenar con regularidad. Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si ya tenés una base y sentís que tu rutina en casa se quedó corta.</li><li>Ideal si te sentís estancado/a y querés más desafío.</li><li>Vas a lograr más fuerza, resistencia y condición física general.</li></ul>
+              
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-CASA-2">Quiero el Plan en Casa Nivel 2</a>
+            <a class="paid" href="ya-pague.html?plan=casa-2">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <div class="line" id="parque">
+        <div class="line-head"><h3>En el parque</h3><p>Tu plaza es tu gimnasio: barras, suspensiones y remos.</p></div>
+        <div class="grid">
+        <article class="card nivel-1" id="parque-1">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="Entrenamiento funcional" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="tag">Nivel 1</span>
+            <h4>Plan en Parque</h4>
+            <p class="for">Objetivo: desarrollar fuerza con el peso corporal.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd><mark class="todo">[X]</mark> días por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>2 planes diferentes para alternar y 25 ejercicios en barras: suspensiones (colgarse y sostenerse por tiempo) y remos invertidos.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Una plaza o parque con barras. Algo de experiencia en actividad física. Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si ya tenés algo de experiencia y querés variedad entrenando al aire libre.</li><li>No es para principiantes absolutos: si recién empezás, elegí el Plan en Casa Nivel 1.</li><li>Vas a lograr fuerza con tu propio peso corporal y mejor condición física general.</li></ul>
+              
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-PARQUE-1">Quiero el Plan en Parque Nivel 1</a>
+            <a class="paid" href="ya-pague.html?plan=parque-1">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        <article class="card nivel-2" id="parque-2">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=800&q=70" alt="Entrenamiento funcional" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="tag">Nivel 2</span>
+            <h4>Plan en Parque</h4>
+            <p class="for">Objetivo: progresar en fuerza con ejercicios de mayor exigencia.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd>3 veces por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>3 planes diferentes y 36 ejercicios, con dominadas isométricas (mantener el mentón por encima de la barra con los brazos flexionados) y suspensiones.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Una plaza o parque con barra. Entrenar con regularidad o haber hecho el Parque Nivel 1. <mark class="todo">[Requisito previo, si lo hay]</mark> Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si ya dominás lo básico de barra y tu entrenamiento en el parque se volvió repetitivo.</li><li>Ideal si querés aumentar la exigencia de forma progresiva.</li><li>Vas a lograr más fuerza, mejor condición física y dominar ejercicios que antes te parecían lejanos.</li></ul>
+              
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-PARQUE-2">Quiero el Plan en Parque Nivel 2</a>
+            <a class="paid" href="ya-pague.html?plan=parque-2">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <div class="line" id="gimnasio">
+        <div class="line-head"><h3>En el gimnasio</h3><p>Planificación clara para dejar de improvisar.</p></div>
+        <div class="grid">
+        <article class="card nivel-1" id="gimnasio-1">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=70" alt="Persona levantando una barra con discos" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="tag">Nivel 1</span>
+            <h4>Plan en Gimnasio</h4>
+            <p class="for">Objetivo: desarrollar fuerza y potencia con una base sólida.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd><mark class="todo">[X]</mark> días por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>2 planes diferentes y 29 ejercicios: sentadilla con barra, peso muerto, press militar y saltos horizontales de potencia.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Acceso a un gimnasio con el equipamiento habitual (barras y discos). Conocer la técnica básica de los ejercicios con cargas. Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si ya entrenás en gimnasio y querés dejar de improvisar y seguir una planificación.</li><li>No es para principiantes absolutos: si recién empezás, elegí el Plan en Casa Nivel 1.</li><li>Vas a lograr más fuerza, potencia y una base sólida para progresar con cargas cada vez mayores.</li></ul>
+              
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-GIMNASIO-1">Quiero el Plan en Gimnasio Nivel 1</a>
+            <a class="paid" href="ya-pague.html?plan=gimnasio-1">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        <article class="card nivel-2" id="gimnasio-2">
+          <div class="photo"><img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=800&q=70" alt="Persona levantando una barra con discos" loading="lazy" onerror="this.remove()"></div>
+          <div class="body">
+            <span class="tag">Nivel 2</span>
+            <h4>Plan en Gimnasio</h4>
+            <p class="for">Objetivo: mejorar fuerza y rendimiento con progresión estructurada.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd>3 veces por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>3 planes diferentes y 43 ejercicios, con más variedad y complejidad que el Nivel 1: fuerza, movimientos multiarticulares y <mark class="todo">[especificar: potencia, core, etc.]</mark>.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Acceso a un gimnasio con el equipamiento habitual. Entrenar con regularidad o haber hecho el Nivel 1. Conocer bien la técnica con barra. Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si tu plan actual se quedó corto y querés más variedad y una progresión que no se estanque.</li><li>Vas a lograr más fuerza, mejor rendimiento y la tranquilidad de que cada sesión tiene un propósito.</li></ul>
+              
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-GIMNASIO-2">Quiero el Plan en Gimnasio Nivel 2</a>
+            <a class="paid" href="ya-pague.html?plan=gimnasio-2">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        </div>
+      </div>
+
+      <div class="line" id="movilidad">
+        <div class="line-head"><h3>Movilidad</h3><p>Moverte mejor, sin rigidez.</p></div>
+        <div class="grid">
+        <article class="card nivel-1" id="movilidad-1">
+          <div class="photo"></div>
+          <div class="body">
+            <span class="tag">Nivel 1</span>
+            <h4>Plan de Movilidad</h4>
+            <p class="for">Objetivo: ganar movilidad en las articulaciones principales.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd><mark class="todo">[X]</mark> veces por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>1 plan completo con 10 ejercicios de movilidad de columna, cadera, hombros y tobillos.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Un espacio en tu casa <mark class="todo">[sin equipamiento / aclarar]</mark>. No hace falta experiencia previa. Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si pasás muchas horas sentado/a y sentís rigidez.</li><li>Ideal si querés complementar tus entrenamientos o es tu primer contacto con la movilidad.</li><li>Vas a lograr más rango de movimiento y moverte con más libertad en lo cotidiano.</li></ul>
+              <p class="warn">Si tenés una lesión o dolor persistente, consultá con un profesional antes de empezar.</p>
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-MOVILIDAD-1">Quiero el Plan de Movilidad Nivel 1</a>
+            <a class="paid" href="ya-pague.html?plan=movilidad-1">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        <article class="card nivel-2" id="movilidad-2">
+          <div class="photo"></div>
+          <div class="body">
+            <span class="tag">Nivel 2</span>
+            <h4>Plan de Movilidad</h4>
+            <p class="for">Objetivo: mejorar el control del rango de movimiento.</p>
+            <div class="price">$ <mark class="todo">[precio]</mark> <small>ARS</small></div>
+            <dl class="spec">
+              <div><dt>Tiempo necesario</dt><dd><mark class="todo">[X]</mark> veces por semana, sesiones de <mark class="todo">[XX] min</mark></dd></div>
+              <div><dt>Qué se hace</dt><dd>1 plan completo con 11 ejercicios de columna, cadera, hombros y tobillos, con más control corporal y coordinación que el Nivel 1.</dd></div>
+              <div><dt>Qué se necesita</dt><dd>Haber hecho el Nivel 1 o tener experiencia en movilidad. <mark class="todo">[Equipamiento, si lo hay]</mark> Celular o compu con internet para ver los videos.</dd></div>
+            </dl>
+            <details class="more">
+              <summary>Más info</summary>
+              <ul><li>Ideal si los ejercicios básicos de movilidad se te quedaron cortos.</li><li>Ideal si entrenás fuerza y querés que tu movilidad acompañe tus levantamientos.</li><li>Vas a lograr más amplitud, control y movimientos más fluidos.</li></ul>
+              <p class="warn">Si tenés una lesión o dolor persistente, consultá con un profesional antes de empezar.</p>
+              <p class="vid">Recibís el PDF con links a videos de cada ejercicio: tocás, mirás cómo se hace y entrenás.</p>
+            </details>
+            <!-- REEMPLAZAR por el link de pago de Mercado Pago de este plan -->
+            <a class="btn" href="https://mpago.la/REEMPLAZAR-MOVILIDAD-2">Quiero el Plan de Movilidad Nivel 2</a>
+            <a class="paid" href="ya-pague.html?plan=movilidad-2">Ya pagué, quiero mi plan</a>
+          </div>
+        </article>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="how">
+    <div class="wrap">
+      <h2>Cómo recibís tu plan</h2>
+      <ol class="steps">
+        <li><strong>Pagás con Mercado Pago</strong>Con tarjeta, dinero en cuenta o el medio que prefieras.</li>
+        <li><strong>Completás el formulario</strong>Tocá «Ya pagué», elegí el plan y el nivel, y cargá el número de operación de Mercado Pago.</li>
+        <li><strong>Recibís el PDF por mail</strong>Verificamos el pago y te lo enviamos en menos de 24 horas. Revisá también spam. Necesitás internet para ver los videos.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Consultá con un profesional de la salud antes de empezar cualquier plan de entrenamiento.</div>
+</footer>
+
+</body>
+</html>
